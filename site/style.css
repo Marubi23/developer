@@ -147,6 +147,7 @@ form small { color: var(--soft); font-size: 15px; line-height: 1.45; }
 .casehero .disc { position: absolute; width: 46%; right: -14%; top: -34%; }
 .prose { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 18px 64px; } .prose h2 { font-size: clamp(26px, 2.6vw, 36px); } .prose + .prose { margin-top: 64px; }
 .prose p + p { margin-top: 16px; } .prose .body { max-width: 42em; } .ticks { display: grid; gap: 12px; }
+.stagebox.whole .shot { left: 2%; width: 92%; top: 48%; } .film { opacity: 0; object-fit: cover; aspect-ratio: 1373 / 868; height: auto; transition: opacity .5s; pointer-events: none; } .film.on { opacity: 1; } .casehero .big .film { position: absolute; inset: 0; height: 100%; }
 .pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 72px; } .pair img { border-radius: 18px; border: 1px solid var(--line); width: 100%; }
 .next { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; border-top: 2px solid var(--ink); padding-top: 32px; margin-top: 80px; }
 
@@ -162,6 +163,7 @@ form small { color: var(--soft); font-size: 15px; line-height: 1.45; }
   .stagebox .shot { left: 7%; width: 100%; top: 54%; }
   .plans { grid-template-columns: minmax(0, 1fr); } .plan, .plan:first-child, .plan:last-child { padding: 30px 0; } .plan + .plan { border-left: 0; border-top: 1px solid var(--line); } .plan .link { margin-top: 0; }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stagebox.whole .shot { left: 5%; width: 90%; top: 54%; }
   .portrait { max-width: 420px; margin: 0 auto 36px; } .portrait .disc { left: -9%; bottom: -8%; width: 62%; }
 }
 @media (max-width: 560px) {

@@ -19,6 +19,21 @@
     if (w) { w.set({ palette: ['#1B1F5E', '#EBDDBF', '#D4145A', '#0C7A4B', '#F6A400'], seed: 80, points: 11, rings: 34 }); document.documentElement.classList.add('has-gl'); }
   }
 
+  // Project films: play once when a card comes into view, then rest on the last frame.
+  var films = document.querySelectorAll('.film'), net = navigator.connection || {};
+  if (films.length && 'IntersectionObserver' in window && !net.saveData && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var watch = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (!e.isIntersecting) { v.pause(); return; }
+        if (!v.src) { v.src = v.dataset.src; v.addEventListener('playing', function () { v.classList.add('on'); }); }
+        if (v.ended) v.currentTime = 0;
+        var p = v.play(); if (p) p.catch(function () {});
+      });
+    }, { threshold: .35 });
+    films.forEach(function (v) { v.muted = true; watch.observe(v); });
+  }
+
   // Weave your business name
   var loom = $('loom'), name = $('biz');
   if (loom && name && window.Weave) {
