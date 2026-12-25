@@ -672,7 +672,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .project-card {
-    background: rgba(255, 255, 255, 0.02);
+    background: rgba(243, 0, 0, 0.02);
     border: 1px solid rgba(204, 47, 1, 0.1);
     overflow: hidden;
     transition: var(--transition-smooth);

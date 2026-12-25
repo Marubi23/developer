@@ -1,598 +1,131 @@
 <!DOCTYPE html>
-<html lang="en" class="is-loading">
+<html lang="en-KE">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- Primary Meta Tags -->
-    <title>Felix Marubi | Founder at Marubi-Labs</title>
-    <meta name="title" content="marubi-labs">
-    <meta name="description" content="Felix Marubi is the CEO & Founder of Marubi-Labs, a software engineering company focused on building innovative solutions for African communities. With expertise in AI, cybersecurity, and cloud infrastructure, Felix is dedicated to creating impactful technologies that drive progress and development.">
-    <meta name="keywords" content="Felix Marubi, Marubi-Labs, CEO, Software Engineer, Mindbridge, Mzuri Organics, Kirinyaga University, Web Developer, Kenya">
-    <meta name="author" content="Felix Marubi">
-    <meta name="robots" content="index, follow">
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://marubilabs.com/">
-    <meta property="og:title" content="Felix Marubi | Founder Marubi-Labs">
-    <meta property="og:description" content="Building Mindbridge, Mzuri Organics, and innovative solutions for African communities.">
-    <meta property="og:image" content="images/og-image.jpg">
-
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://marubilabs.com/">
-    <meta property="twitter:title" content="Felix Marubi | Founder Marubi-Labs">
-    <meta property="twitter:description" content="Building Mindbridge, Mzuri Organics, and innovative solutions for African communities.">
-    <meta property="twitter:image" content="images/og-image.jpg">
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="images/icons/favicon.ico">
-    <link rel="apple-touch-icon" sizes="180x180" href="images/icons/apple-touch-icon.png">
-
-    <!-- 1 · Kill stale SW / caches BEFORE first paint (not after) -->
-    <script>
-      (function () {
-        if ('serviceWorker' in navigator) {
-          navigator.serviceWorker.getRegistrations()
-            .then(function (rs) { rs.forEach(function (r) { r.unregister().catch(function(){}); }); })
-            .catch(function(){});
-        }
-        if (window.caches) {
-          caches.keys().then(function (keys) {
-            keys.forEach(function (k) {
-              if (k.indexOf('2025') > -1 || k.indexOf('v1') > -1) caches.delete(k);
-            });
-          }).catch(function(){});
-        }
-      })();
-    </script>
-
-    <!-- 2 · Hero art ready before the loader lifts -->
-    <link rel="preload" as="image"
-          href="images/gallery/VirtuaVerse_%20Cyberpunk%20and%20Pixels.gif"
-          fetchpriority="high">
-
-    <!-- Fonts & Icons -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <!-- 3 · CRITICAL INLINE CSS — no network, paints on frame 1 -->
-    <style>
-      :root{
-        --ember:#cc2f01; --ember-light:#e64d2e;
-        --onyx:#242323; --charcoal:#1a1a1a; --cream:#f8f5f2;
-      }
-      html{ background:var(--charcoal); }
-
-      html.is-loading,
-      html.is-loading body{ overflow:hidden !important; height:100%; background:var(--charcoal); }
-      html.is-loading body > *:not(#site-loader){ visibility:hidden !important; }
-
-      #site-loader{
-        position:fixed; inset:0; z-index:99999; overflow:hidden;
-        display:flex; align-items:center; justify-content:center;
-        background:
-          radial-gradient(ellipse 80% 60% at 50% 40%, rgba(204,47,1,.20), transparent 62%),
-          linear-gradient(160deg, #211f1f 0%, #1a1a1a 45%, #141313 100%);
-        transition: opacity .6s ease, visibility .6s ease;
-      }
-      #site-loader.hidden{ opacity:0; visibility:hidden; pointer-events:none; }
-
-      /* slow, drifting ember glow behind everything (gradient flows, never jumps) */
-      #site-loader::before{
-        content:""; position:absolute; inset:-30%;
-        background:
-          radial-gradient(circle at 30% 30%, rgba(230,77,46,.22), transparent 38%),
-          radial-gradient(circle at 72% 68%, rgba(204,47,1,.18), transparent 42%);
-        filter:blur(40px);
-        animation: slDrift 9s ease-in-out infinite alternate;
-      }
-      /* faint grid that fades out toward the edges */
-      #site-loader::after{
-        content:""; position:absolute; inset:0;
-        background-image:
-          linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
-        background-size:44px 44px;
-        -webkit-mask-image:radial-gradient(circle at 50% 45%, #000 0%, transparent 68%);
-                mask-image:radial-gradient(circle at 50% 45%, #000 0%, transparent 68%);
-      }
-      @keyframes slDrift{
-        from{ transform:translate3d(-4%, -3%, 0) scale(1); }
-        to  { transform:translate3d(4%, 3%, 0) scale(1.12); }
-      }
-
-      .sl-wrap{
-        position:relative; z-index:1;
-        display:flex; flex-direction:column; align-items:center; gap:30px;
-      }
-
-      /* thin flowing progress line under the wordmark */
-      .sl-bar{
-        position:relative; width:min(220px, 56vw); height:3px; border-radius:99px;
-        background:rgba(255,255,255,.1); overflow:hidden; margin-top:-6px;
-      }
-      .sl-bar::after{
-        content:""; position:absolute; inset:0; width:45%; border-radius:inherit;
-        background:linear-gradient(90deg, transparent, var(--ember-light), #ffb199, var(--ember-light), transparent);
-        animation: slBar 1.4s cubic-bezier(.65,0,.35,1) infinite;
-      }
-      @keyframes slBar{
-        from{ transform:translateX(-110%); }
-        to  { transform:translateX(250%); }
-      }
-
-      /* — 4 ember tiles assembling — */
-      .sl-tiles{
-        display:grid; grid-template-columns:repeat(2,1fr); gap:10px;
-        width:80px; height:80px;
-      }
-      .sl-tile{
-        border-radius:8px;
-        background:linear-gradient(135deg,var(--ember),var(--ember-light));
-        opacity:.12; transform:scale(.86);
-        animation: slTile 1.5s cubic-bezier(.6,.05,.2,1) infinite;
-      }
-      .sl-tile:nth-child(1){ animation-delay:0s }
-      .sl-tile:nth-child(2){ animation-delay:.14s }
-      .sl-tile:nth-child(3){ animation-delay:.28s }
-      .sl-tile:nth-child(4){ animation-delay:.42s }
-      @keyframes slTile{
-        0%,100%{ opacity:.12; transform:scale(.86) }
-        38%    { opacity:1;   transform:scale(1); box-shadow:0 0 22px rgba(204,47,1,.55) }
-      }
-
-      /* — MARUBI-LABS · thick white brand wordmark — */
-      .sl-brand{
-        font-family:'Clash Display', Inter, sans-serif;
-        font-weight:800;
-        font-size:clamp(1.9rem, 5.2vw, 2.7rem);
-        letter-spacing:.01em;
-        line-height:1;
-        color:#ffffff;
-        text-align:center;
-        text-transform:uppercase;
-        -webkit-font-smoothing:antialiased;
-        text-rendering:optimizeLegibility;
-      }
-
-      @media (prefers-reduced-motion: reduce){
-        .sl-tile{ animation:none !important; opacity:.9; transform:none; }
-        #site-loader::before, .sl-bar::after{ animation:none !important; }
-      }
-    </style>
-
-    <noscript>
-      <style>
-        html.is-loading body > *:not(#site-loader){ visibility:visible !important; }
-        #site-loader{ display:none !important; }
-      </style>
-    </noscript>
-
-    <!-- CSS -->
-    <link rel="stylesheet" href="css/pages/home.css?v=20261021">
-    <!-- Polish layer: glass cards, navbar, flowing gradients. Loads last so it refines home.css without replacing it. -->
-    <link rel="stylesheet" href="css/pages/polish.css?v=20261021">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website and Software Developer in Nairobi, Kenya | Felix Marubi</title>
+<meta name="description" content="Felix Marubi builds websites, online shops and custom software for Kenyan businesses, with M-Pesa built in. Websites from KES 25,000. See live work and prices.">
+<link rel="canonical" href="https://www.marubi.co.ke/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Felix Marubi">
+<meta name="theme-color" content="#F6A400">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Marubi-Labs">
+<meta property="og:locale" content="en_KE">
+<meta property="og:url" content="https://www.marubi.co.ke/">
+<meta property="og:title" content="Website and Software Developer in Nairobi, Kenya | Felix Marubi">
+<meta property="og:description" content="Felix Marubi builds websites, online shops and custom software for Kenyan businesses, with M-Pesa built in. Websites from KES 25,000. See live work and prices.">
+<meta property="og:image" content="https://www.marubi.co.ke/site/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Marubi-Labs: websites and software, woven for Kenyan business">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="site/img/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="site/img/icon-180.png">
+<link rel="preload" href="site/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://www.marubi.co.ke/#felix", "name": "Felix Marubi", "jobTitle": "Software Engineer", "url": "https://www.marubi.co.ke/", "image": "https://www.marubi.co.ke/site/img/felix-marubi.webp", "telephone": "+254712683708", "address": {"@type": "PostalAddress", "addressLocality": "Nairobi", "addressCountry": "KE"}, "knowsAbout": ["Web development", "E-commerce", "M-Pesa integration", "React", "Node.js", "Web application security"], "sameAs": ["https://github.com/Marubi23", "https://linkedin.com/in/felixmarubi", "https://twitter.com/felixmarubi", "https://www.instagram.com/marubi___/"]}, {"@type": "ProfessionalService", "@id": "https://www.marubi.co.ke/#business", "name": "Marubi-Labs", "alternateName": ["Marubi Labs", "Marubi Softwares"], "url": "https://www.marubi.co.ke/", "logo": "https://www.marubi.co.ke/site/img/icon-512.png", "image": "https://www.marubi.co.ke/site/img/share.jpg", "description": "Websites, online shops, custom software and website security for businesses in Kenya.", "telephone": "+254712683708", "priceRange": "KES 15,000 - KES 100,000+", "founder": {"@id": "https://www.marubi.co.ke/#felix"}, "address": {"@type": "PostalAddress", "addressLocality": "Nairobi", "addressCountry": "KE"}, "areaServed": {"@type": "Country", "name": "Kenya"}}, {"@type": "WebSite", "@id": "https://www.marubi.co.ke/#site", "url": "https://www.marubi.co.ke/", "name": "Marubi-Labs", "publisher": {"@id": "https://www.marubi.co.ke/#business"}, "inLanguage": "en-KE"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does a website cost in Kenya?", "acceptedAnswer": {"@type": "Answer", "text": "With me, a 5-page business website is KES 25,000, an online shop with M-Pesa is KES 45,000, and custom software starts at KES 65,000. You agree the price before any work starts. VAT is not included."}}, {"@type": "Question", "name": "How long will it take?", "acceptedAnswer": {"@type": "Answer", "text": "Most projects take 2 to 4 weeks. Bigger systems can take up to 8 weeks."}}, {"@type": "Question", "name": "Can customers pay me with M-Pesa on the site?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. SmartRenter takes M-Pesa payments and Mzuri Organics takes orders paid to an M-Pesa till. I can add M-Pesa to a new site or to one you already have."}}, {"@type": "Question", "name": "How do I pay?", "acceptedAnswer": {"@type": "Answer", "text": "A deposit of 30 to 50 percent starts the work. You pay the balance when it is finished."}}, {"@type": "Question", "name": "I already have a website. Can you improve it?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A redesign costs KES 20,000 to 40,000, and a speed and search tune-up costs KES 8,000 to 18,000. I will tell you which one you need."}}, {"@type": "Question", "name": "Do you work outside Nairobi?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Mzuri Organics is based in Kakamega. We can do everything by phone and WhatsApp."}}]}]}</script>
 </head>
 <body>
-
-    <!-- ===== SITE LOADER / SKELETON — paints before any network request ===== -->
-    <div id="site-loader" class="site-loader" role="status" aria-live="polite" aria-label="Loading Marubi Labs">
-        <div class="sl-wrap">
-            <div class="sl-tiles" aria-hidden="true">
-                <span class="sl-tile"></span>
-                <span class="sl-tile"></span>
-                <span class="sl-tile"></span>
-                <span class="sl-tile"></span>
-            </div>
-            <div class="sl-brand">MARUBI-LABS</div>
-            <div class="sl-bar" aria-hidden="true"></div>
-        </div>
-    </div>
-
-    <!-- Navigation: 3 tabs only — Home, Services, Resume -->
-    <nav class="navbar" id="mainNav">
-        <div class="nav-container">
-            <a href="index.html" class="logo">
-                <span class="logo-text">MARUBI-LABS</span>
-            </a>
-
-            <div class="nav-menu" id="navMenu">
-                <a href="index.html" class="nav-link active" data-tab="home">Home</a>
-                <a href="services.html" class="nav-link" data-tab="services">Services</a>
-                <a href="resume.html" class="nav-link" data-tab="resume">Resume</a>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Mobile bottom tab bar (glassmorphism) -->
-    <nav class="bottom-nav" id="bottomNav" aria-label="Primary">
-        <a href="index.html" class="bottom-nav-link active" data-tab="home">
-            <span class="bottom-nav-icon"><i class="fas fa-house"></i></span>
-            <span class="bottom-nav-label">Home</span>
-        </a>
-        <a href="services.html" class="bottom-nav-link" data-tab="services">
-            <span class="bottom-nav-icon"><i class="fas fa-layer-group"></i></span>
-            <span class="bottom-nav-label">Services</span>
-        </a>
-        <a href="resume.html" class="bottom-nav-link" data-tab="resume">
-            <span class="bottom-nav-icon"><i class="fas fa-user"></i></span>
-            <span class="bottom-nav-label">Resume</span>
-        </a>
-    </nav>
-
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-background">
-            <img
-                src="images/gallery/VirtuaVerse_%20Cyberpunk%20and%20Pixels.gif"
-                alt=""
-                class="hero-background-img"
-                fetchpriority="high"
-                decoding="async"
-            >
-        </div>
-
-        <div class="hero-gradient-overlay"></div>
-
-        <div class="container">
-            <div class="hero-content">
-                <!-- LEFT COLUMN - Terminal (currently unused, kept for future) -->
-
-                <!-- RIGHT COLUMN - Hero Text -->
-                <div class="hero-text-column">
-                    <div class="hero-text">
-                        <h1 class="hero-title">
-                            <span class="greeting">Hello, I'm</span>
-                            <span class="name">Felix Marubi</span>
-                        </h1>
-
-                        <h2 class="hero-subtitle animate-slide-up delay-1">
-                            Software Engineer
-                        </h2>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Gallery Section -->
-    <section id="gallery" class="gallery-section">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Clients</h2>
-                <p class="section-subtitle">Satisfied customers</p>
-            </div>
-
-            <div class="gallery-grid">
-                <div class="gallery-item large">
-                    <img src="images/gallery/mzuri7.webp" alt="Command Center" class="gallery-image">
-                    <div class="gallery-overlay">
-                        <h3>Mzuri Organics</h3>
-                        <span class="gallery-tag">2025</span>
-                    </div>
-                </div>
-
-                <div class="gallery-item">
-                    <img src="images/gallery/5.webp" alt="Mindbridge Team" class="gallery-image">
-                    <div class="gallery-overlay">
-                        <h3>Mindbridge</h3>
-                        <span class="gallery-tag">2025</span>
-                    </div>
-                </div>
-
-                <div class="gallery-item tall">
-                    <img src="images/gallery/6.webp" alt="Code" class="gallery-image">
-                    <div class="gallery-overlay">
-                        <h3>Mindbridge</h3>
-                        <span class="gallery-tag">2025</span>
-                    </div>
-                </div>
-
-                <div class="gallery-item">
-                    <img src="images/gallery/2.webp" alt="Mzuri Organics" class="gallery-image">
-                    <div class="gallery-overlay">
-                        <h3>mindbridge</h3>
-                        <span class="gallery-tag">2026</span>
-                    </div>
-                </div>
-
-                <div class="gallery-item">
-                    <img src="images/gallery/3.webp" alt="Cybersecurity Lab" class="gallery-image">
-                    <div class="gallery-overlay">
-                        <h3>mindbridge</h3>
-                        <span class="gallery-tag">2025</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Showcase -->
-    <section class="projects-showcase">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Project Solutions</h2>
-                <p class="section-subtitle">Tap a project to open it live</p>
-            </div>
-
-            <div class="projects-grid">
-                <!-- Clickable: opens the live SmartRenter site in a new tab -->
-                <a class="project-card is-link"
-                   href="https://smartrenter-one.vercel.app"
-                   target="_blank" rel="noopener noreferrer"
-                   aria-label="Open SmartRenter, live site (opens in a new tab)">
-                    <div class="project-image">
-                        <img src="images/gallery/8.JPG" alt="SmartRenter website preview">
-                        <span class="project-badge"><i class="fas fa-circle"></i> Live</span>
-                    </div>
-                    <div class="project-content">
-                        <h3>SmartRenter</h3>
-                        <p>Property management platform for landlords and tenants. Built with user experience and efficiency in mind.</p>
-                        <span class="project-cta">Visit live site <i class="fas fa-arrow-up-right-from-square"></i></span>
-                    </div>
-                </a>
-
-                <!-- No public URL yet: shown as a card, not a link. Add href + class "is-link" when it has one. -->
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="images/gallery/lab.webp" alt="Cyberbyte cybersecurity lab">
-                    </div>
-                    <div class="project-content">
-                        <h3>Cyberbyte</h3>
-                        <p>Full-fledged cybersecurity lab for training and penetration testing. Equipped with the latest tools and technologies.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Preview -->
-    <section class="about-preview">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Government/NGO's Projects</h2>
-                <p class="section-subtitle">skills acquired along the way</p>
-            </div>
-
-            <div class="about-grid">
-                <div class="about-card">
-                    <div class="card-icon">
-                        <i class="fas fa-check-circle"></i>
-                    </div>
-                    <h3>Quality Assurance Team Member</h3>
-                    <p>Took Part in the development of government-funded software project at NTSA since March 2026 till August</p>
-                </div>
-
-                <div class="about-card">
-                    <div class="card-icon">
-                        <i class="fas fa-trophy"></i>
-                    </div>
-                    <h3>Wangari Maathai Hackathon</h3>
-                    <p>Participated in the Wangari Maathai Hackathon, where I worked on a solo hack to develop a solution for environmental conservation.</p>
-                </div>
-
-                <div class="about-card">
-                    <div class="card-icon">
-                        <i class="fas fa-bullseye"></i>
-                    </div>
-                    <h3>Coming Soon</h3>
-                    <p>More projects and collaborations in the pipeline.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section class="skills-section">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Ship custom softwares for your business</h2>
-                <p class="section-subtitle">Full-stack development • AI/ML • Cloud • Security</p>
-            </div>
-
-            <div class="skills-cloud">
-                <!-- Business Management Systems -->
-                <span class="skill-tag" data-category="bms">ERP Systems</span>
-                <span class="skill-tag" data-category="bms">CRM Development</span>
-                <span class="skill-tag" data-category="bms">Inventory Management</span>
-                <span class="skill-tag" data-category="bms">HR & Payroll</span>
-                <span class="skill-tag" data-category="bms">Project Management</span>
-
-                <!-- E-Commerce & Marketplace -->
-                <span class="skill-tag" data-category="ecom">Custom E-Commerce</span>
-                <span class="skill-tag" data-category="ecom">Multi-vendor Marketplaces</span>
-                <span class="skill-tag" data-category="ecom">Subscription Platforms</span>
-                <span class="skill-tag" data-category="ecom">Booking Systems</span>
-                <span class="skill-tag" data-category="ecom">Payment Integrations</span>
-
-                <!-- Data & Analytics -->
-                <span class="skill-tag" data-category="data">Dashboards & BI</span>
-                <span class="skill-tag" data-category="data">Data Visualization</span>
-                <span class="skill-tag" data-category="data">Analytics Tracking</span>
-                <span class="skill-tag" data-category="data">Report Generation</span>
-                <span class="skill-tag" data-category="data">ETL Pipelines</span>
-
-                <!-- Industry-Specific -->
-                <span class="skill-tag" data-category="industry">Healthcare Systems</span>
-                <span class="skill-tag" data-category="industry">LMS Platforms</span>
-                <span class="skill-tag" data-category="industry">Real Estate Management</span>
-                <span class="skill-tag" data-category="industry">Logistics & Fleet</span>
-                <span class="skill-tag" data-category="industry">Legal Case Management</span>
-                <span class="skill-tag" data-category="industry">Manufacturing Systems</span>
-
-                <!-- Tech Stack -->
-                <span class="skill-tag" data-category="tech">JavaScript/TypeScript</span>
-                <span class="skill-tag" data-category="tech">React</span>
-                <span class="skill-tag" data-category="tech">Angular</span>
-                <span class="skill-tag" data-category="tech">Vue.js</span>
-                <span class="skill-tag" data-category="tech">Node.js</span>
-                <span class="skill-tag" data-category="tech">Python</span>
-                <span class="skill-tag" data-category="tech">Flask</span>
-                <span class="skill-tag" data-category="tech">MongoDB</span>
-                <span class="skill-tag" data-category="tech">MySQL</span>
-                <span class="skill-tag" data-category="tech">Firebase</span>
-                <span class="skill-tag" data-category="tech">Git</span>
-                <span class="skill-tag" data-category="tech">Docker</span>
-                <span class="skill-tag" data-category="tech">AWS</span>
-                <span class="skill-tag" data-category="tech">Cybersecurity</span>
-                <span class="skill-tag" data-category="tech">UI/UX</span>
-            </div>
-
-            <div class="text-center">
-                <a href="resume.html" class="btn btn-outline">
-                    <i class="fas fa-tools"></i>
-                    Proffessional Resume & Portfolio
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section class="contact-section">
-        <div class="container">
-            <div class="contact-grid">
-                <div class="contact-info">
-                    <h2>Connect Directly</h2>
-
-                    <div class="info-items">
-                        <div class="info-item">
-                            <i class="fas fa-envelope"></i>
-                            <div>
-                                <h3>Email</h3>
-                                <a href="mailto:felixmarubi2005@gmail.com">felixmarubi2005@gmail.com</a>
-                            </div>
-                        </div>
-
-                        <div class="info-item">
-                            <i class="fas fa-phone"></i>
-                            <div>
-                                <h3>Phone</h3>
-                                <a href="tel:+254712683708">+254 712 683 708</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="social-links">
-                        <a href="https://github.com/Marubi23" target="_blank" class="social-link">
-                            <i class="fab fa-github"></i>
-                        </a>
-                        <a href="https://linkedin.com/in/felixmarubi" target="_blank" class="social-link">
-                            <i class="fab fa-linkedin"></i>
-                        </a>
-                        <a href="https://twitter.com/felixmarubi" target="_blank" class="social-link">
-                            <i class="fab fa-twitter"></i>
-                        </a>
-                        <a href="https://www.instagram.com/marubi___/" target="_blank" class="social-link">
-                            <i class="fab fa-instagram"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="contact-form">
-                    <h2>Send a Message</h2>
-                    <form id="quickContactForm">
-                        <div class="form-group">
-                            <input type="text" placeholder="Your Name" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="email" placeholder="Email Address" required>
-                        </div>
-                        <div class="form-group">
-                            <textarea rows="4" placeholder="Your Message..." required></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary btn-block">
-                            <i class="fas fa-paper-plane"></i>
-                            Send
-                        </button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-col">
-                    <a href="index.html" class="footer-logo">
-                        <i class="fas fa-code"></i>
-                        <span>MARUBI-LABS</span>
-                    </a>
-
-                    <div class="social-links">
-                        <a href="https://github.com/Marubi23" target="_blank" class="social-link">
-                            <i class="fab fa-github"></i>
-                        </a>
-                        <a href="https://linkedin.com/in/felixmarubi" target="_blank" class="social-link">
-                            <i class="fab fa-linkedin"></i>
-                        </a>
-                        <a href="https://twitter.com/felixmarubi" target="_blank" class="social-link">
-                            <i class="fab fa-twitter"></i>
-                        </a>
-                        <a href="https://www.instagram.com/marubi___/" target="_blank" class="social-link">
-                            <i class="fab fa-instagram"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="footer-col">
-                    <h3>Navigate</h3>
-                    <ul>
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="services.html">Services</a></li>
-                        <li><a href="resume.html">Resume</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h3>Companies</h3>
-                    <ul>
-                        <li><a href="https://mind-bridge.co.ke" target="_blank">Mindbridge</a></li>
-                        <li><a href="https://mzuriorganics.co.ke" target="_blank">Mzuri Organics</a></li>
-                        <li><a href="#">Marubi-Labs</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h3>Legal</h3>
-                    <ul>
-                        <li><a href="#">Privacy</a></li>
-                        <li><a href="#">Terms</a></li>
-                        <li><a href="#">License</a></li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="footer-bottom">
-                <p>© 2026 MARUBI-LABS </p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Back to Top -->
-    <button class="back-to-top" id="backToTop">
-        <i class="fas fa-chevron-up"></i>
-    </button>
-
-    <!-- JavaScript -->
-    <script src="js/main.js?v=20261021"></script>
-    <script src="js/animations.js?v=20261021"></script>
-
-    <!-- Last-resort loader kill switch (in case main.js fails to load) -->
-    <script>
-      setTimeout(function () {
-        document.documentElement.classList.remove('is-loading');
-        var l = document.getElementById('site-loader');
-        if (l) l.remove();
-      }, 6000);
-    </script>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="index.html"><img src="site/img/logo.webp" width="96" height="96" alt="">Marubi-Labs</a>
+<button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Main">
+<a href="#work">Work</a>
+<a href="services.html">Services and prices</a>
+<a href="#about">About</a>
+<a href="resume.html">Resume</a>
+<a class="btn" href="#contact">Start a project</a>
+</nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap">
+<div class="copy"><h1>Websites and software, woven for Kenyan business.</h1>
+<p>I'm Felix Marubi, a software engineer in Nairobi. I build websites, online shops and systems that load fast, take <span class="nb">M-Pesa</span> and make people trust you.</p>
+<div class="acts"><a class="btn" href="https://wa.me/254712683708?text=Hi%20Felix%2C%20I%20would%20like%20to%20talk%20about%20a%20website%20or%20software%20for%20my%20business." target="_blank" rel="noopener">Talk to me on WhatsApp</a><a class="link" href="#work">See what I've built</a></div></div>
+<div class="basket"><img src="site/img/weave-hero.webp" width="1000" height="1000" alt="" fetchpriority="high"><canvas id="basket" aria-hidden="true"></canvas></div>
+</div></section>
+<section class="sec" id="work"><div class="wrap">
+<div class="head"><h2>Open them. They're all live.</h2><p class="lead">Three businesses, three different problems. Each one gets its own look, and its own weave.</p></div>
+<div class="cases"><article class="case" style="--bg:#F97316;--fg:#1D1038;--dot:#1D1038">
+<div class="info"><p class="kind">My own product, live now</p><h3>SmartRenter</h3><p>A rental platform for Nairobi. Search a real ward, book a viewing, and watch the agent walk to the home on a live map.</p>
+<ul><li>Live GPS tracking and turn-by-turn directions</li><li><span class="nb">M-Pesa</span> payments and tour bookings</li><li>Separate accounts for renters, agents, owners and admin</li></ul>
+<div class="acts"><a class="btn" href="work/smartrenter.html">How I built it</a><a class="link" href="https://www.smartrenter.co.ke/" target="_blank" rel="noopener">Visit the live site</a></div></div>
+<div class="stagebox"><img class="disc" src="site/img/weave-smartrenter.webp" width="640" height="640" alt="" loading="lazy"><img class="shot" src="site/img/smartrenter.webp" width="1373" height="868" alt="SmartRenter home page with the headline House Hunting Made Smarter over a Kilimani apartment block" loading="lazy"><img class="phone" src="site/img/smartrenter-phone.webp" width="484" height="992" alt="SmartRenter on a phone" loading="lazy"></div>
+</article><article class="case" style="--bg:#0F2340;--fg:#FFFFFF;--dot:#E0A94F">
+<div class="info"><p class="kind">Client website</p><h3>Apex Sales Academy</h3><p>A sales training company in Nairobi that needed to look as serious as its programmes, which start at <span class="nb">KES 175,000</span>.</p>
+<ul><li>A calculator showing what better sales are worth</li><li>Every programme links to an enquiry about it</li><li>Business email and Google Search set up too</li></ul>
+<div class="acts"><a class="btn" href="work/apex-sales-academy.html">How I built it</a><a class="link" href="https://www.apexsalesacademy.co.ke/" target="_blank" rel="noopener">Visit the live site</a></div></div>
+<div class="stagebox"><img class="disc" src="site/img/weave-apex.webp" width="640" height="640" alt="" loading="lazy"><img class="shot" src="site/img/apex.webp" width="1373" height="868" alt="Apex Sales Academy home page with a smiling professional in a modern office" loading="lazy"></div>
+</article><article class="case" style="--bg:#A9D14A;--fg:#0D2B12;--dot:#0D2B12">
+<div class="info"><p class="kind">Client online shop</p><h3>Mzuri Organics</h3><p>Organic fertiliser made in Kakamega, sold to farmers across Kenya from one simple online shop.</p>
+<ul><li>Product shop with a cart and checkout</li><li>Orders paid by <span class="nb">M-Pesa</span> and sent on WhatsApp</li><li>Looked after with monthly maintenance</li></ul>
+<div class="acts"><a class="btn" href="work/mzuri-organics.html">How I built it</a><a class="link" href="https://www.mzuriorganics.co.ke/" target="_blank" rel="noopener">Visit the live site</a></div></div>
+<div class="stagebox"><img class="disc" src="site/img/weave-mzuri.webp" width="640" height="640" alt="" loading="lazy"><img class="shot" src="site/img/mzuri.webp" width="1373" height="868" alt="Mzuri Organics home page showing crates of organic compost and seedlings in a greenhouse" loading="lazy"></div>
+</article></div>
+<div class="more"><ul>
+<li><h3>Mindbridge</h3><p>Website for a mental health organisation in Nairobi, with booking by form and WhatsApp.</p></li>
+<li><h3>NTSA project</h3><p>Quality assurance on a government-funded system, March to August 2026. I wrote and ran test suites, and found and reported a security flaw.</p></li>
+<li><h3>Vigil</h3><p>Hackathon project: a WhatsApp bot that helps small businesses spot scams. I worked on the web dashboard.</p></li>
+</ul></div>
+</div></section>
+<section class="sec loom"><div class="wrap">
+<div><h2>Now weave yours.</h2><p class="lead">Every business has its own pattern. Type your business name and watch the code weave one from it. The same name always gives the same basket.</p>
+<label for="biz">Your business name</label><input id="biz" type="text" maxlength="40" autocomplete="organization" placeholder="Mama Njeri Fabrics">
+<div class="acts"><a class="btn light" id="loomgo" href="https://wa.me/254712683708?text=Hi%20Felix%2C%20I%20would%20like%20to%20talk%20about%20a%20website%20or%20software%20for%20my%20business." target="_blank" rel="noopener">Start my project on WhatsApp</a><button class="plain" id="loomsave" type="button">Save my weave</button></div></div>
+<canvas id="loom" role="img" aria-label="A basket pattern woven from your business name"></canvas>
+</div></section>
+<section class="sec" id="prices"><div class="wrap">
+<div class="head"><h2>Prices you can plan for.</h2><p class="lead">These are the starting points. You agree the final price before I write any code.</p></div>
+<div class="plans"><div class="plan"><h3>Starter</h3><p class="price"><span class="nb">KES 25,000</span></p><p>For a business that needs to be found and trusted online.</p><ul><li>5-page site that works on every phone</li><li>Contact and enquiry forms</li><li>Basic Google search setup</li><li>1 month of support</li></ul><a class="link" href="#contact">Ask about Starter</a></div><div class="plan"><h3>Business</h3><p class="price"><span class="nb">KES 45,000</span></p><p>For selling online and getting paid.</p><ul><li>Full online shop</li><li>Admin dashboard and stock control</li><li><span class="nb">M-Pesa</span> or card payments</li><li>SSL and basic security</li><li>3 months of support</li></ul><a class="link" href="#contact">Ask about Business</a></div><div class="plan"><h3>Custom</h3><p class="price">From <span class="nb">KES 65,000</span></p><p>For software shaped around how you work.</p><ul><li>Web system or app built for you</li><li>Database that grows with you</li><li>Security checked as it is built</li><li>6 months of priority support</li></ul><a class="link" href="#contact">Ask about Custom</a></div></div>
+<p class="note">Already have a site? I also do redesigns, <span class="nb">M-Pesa</span> integration, monthly care and security checks. <a class="link" href="services.html">See every service and price</a></p>
+</div></section>
+<section class="sec sun"><div class="wrap">
+<h2>From first message to launch.</h2>
+<ol class="steps">
+<li><h3>Tell me the problem</h3><p>Send a WhatsApp message about your business and what is not working today.</p></li>
+<li><h3>Agree the price</h3><p>You get a clear plan and cost. A 30 to 50 percent deposit starts the work.</p></li>
+<li><h3>I build it</h3><p>Usually 2 to 4 weeks. Bigger systems can take up to 8.</p></li>
+<li><h3>We launch, I stay</h3><p>You pay the balance and get 1 to 6 months of support, depending on your package.</p></li>
+</ol></div></section>
+<section class="sec" id="about"><div class="wrap about">
+<div class="portrait"><img class="disc" src="site/img/weave-hero.webp" width="1000" height="1000" alt="" loading="lazy"><img class="me" src="site/img/felix-marubi.webp" width="723" height="843" alt="Felix Marubi, software engineer and founder of Marubi-Labs" loading="lazy"></div>
+<div><h2>You deal with the person who writes the code.</h2>
+<p class="lead">I'm Felix, founder of Marubi-Labs. I design, build, test and launch the work myself, so nothing gets lost between a salesperson and a developer.</p>
+<p class="lead">I know what it takes to run a product because I run one. SmartRenter is mine, built alone from the database to the live map.</p>
+<dl class="facts">
+<div><dt>Security trained</dt><dd>CompTIA Security+ certified. I look for the holes before someone else does.</dd></div>
+<div><dt>Tested properly</dt><dd>I did quality assurance on a government-funded project from March to August 2026.</dd></div>
+<div><dt>Full-stack</dt><dd>React, Angular, Node.js, Python, PostgreSQL and MongoDB.</dd></div>
+<div><dt>Built for here</dt><dd><span class="nb">M-Pesa</span>, WhatsApp and pages light enough for mobile data.</dd></div>
+</dl><a class="link" href="resume.html">Read my resume</a></div>
+</div></section>
+<section class="sec" style="padding-top:0"><div class="wrap faq"><h2>Good questions.</h2><div><details open><summary>How much does a website cost in Kenya?</summary><p>With me, a 5-page business website is <span class="nb">KES 25,000</span>, an online shop with <span class="nb">M-Pesa</span> is <span class="nb">KES 45,000</span>, and custom software starts at <span class="nb">KES 65,000</span>. You agree the price before any work starts. VAT is not included.</p></details><details><summary>How long will it take?</summary><p>Most projects take 2 to 4 weeks. Bigger systems can take up to 8 weeks.</p></details><details><summary>Can customers pay me with <span class="nb">M-Pesa</span> on the site?</summary><p>Yes. SmartRenter takes <span class="nb">M-Pesa</span> payments and Mzuri Organics takes orders paid to an <span class="nb">M-Pesa</span> till. I can add <span class="nb">M-Pesa</span> to a new site or to one you already have.</p></details><details><summary>How do I pay?</summary><p>A deposit of 30 to 50 percent starts the work. You pay the balance when it is finished.</p></details><details><summary>I already have a website. Can you improve it?</summary><p>Yes. A redesign costs <span class="nb">KES 20,000</span> to 40,000, and a speed and search tune-up costs <span class="nb">KES 8,000</span> to 18,000. I will tell you which one you need.</p></details><details><summary>Do you work outside Nairobi?</summary><p>Yes. Mzuri Organics is based in Kakamega. We can do everything by phone and WhatsApp.</p></details></div></div></section>
+<section class="sec contact" id="contact"><div class="wrap">
+<div><h2>What are we building?</h2><p class="lead">Tell me in your own words. You don't need to know anything technical.</p>
+<div class="reach"><a class="link" href="tel:+254712683708">+254 712 683 708</a><span>Nairobi, Kenya</span></div></div>
+<form id="enquiry">
+<label>Your name<input name="name" required autocomplete="name"></label>
+<label>Business name (optional)<input name="business" autocomplete="organization"></label>
+<label>What do you need?<select name="need"><option>A business website</option><option>An online shop</option><option>M-Pesa payments</option><option>Custom software or an app</option><option>A redesign of my website</option><option>A security check</option><option>Something else</option></select></label>
+<label>Tell me a little about it<textarea name="message" required></textarea></label>
+<button class="btn">Send on WhatsApp</button>
+<small>This opens WhatsApp with the message written for you. You press send.</small>
+</form></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<div class="row">
+<a class="logo" href="index.html"><img src="site/img/logo.webp" width="96" height="96" alt="" loading="lazy">Marubi-Labs</a>
+<nav aria-label="Footer"><a href="work/smartrenter.html">SmartRenter</a><a href="work/apex-sales-academy.html">Apex Sales Academy</a><a href="work/mzuri-organics.html">Mzuri Organics</a><a href="services.html">Services and prices</a><a href="resume.html">Resume</a></nav>
+</div>
+<div class="row">
+<p>&copy; 2026 Marubi-Labs, Nairobi, Kenya. The baskets on this site are drawn in code by Felix Marubi.</p>
+<nav aria-label="Social"><a href="https://github.com/Marubi23" rel="me noopener">GitHub</a><a href="https://linkedin.com/in/felixmarubi" rel="me noopener">LinkedIn</a><a href="https://twitter.com/felixmarubi" rel="me noopener">Twitter</a><a href="https://www.instagram.com/marubi___/" rel="me noopener">Instagram</a></nav>
+</div>
+</div></footer>
+<script src="site/weave.js" defer></script>
+<script src="site/main.js" defer></script>
 </body>
 </html>
