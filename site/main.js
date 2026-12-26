@@ -19,6 +19,15 @@
     if (w) { w.set({ palette: ['#1B1F5E', '#EBDDBF', '#D4145A', '#0C7A4B', '#F6A400'], seed: 80, points: 11, rings: 34 }); document.documentElement.classList.add('has-gl'); }
   }
 
+  // Tool wall: pick a strip, read where it was used.
+  var strips = document.querySelectorAll('.strip'), tn = document.getElementById('tn'), tw = document.getElementById('tw');
+  strips.forEach(function (b) {
+    b.addEventListener('click', function () {
+      strips.forEach(function (o) { o.setAttribute('aria-pressed', o === b); });
+      tn.textContent = b.dataset.t; tw.textContent = b.dataset.w;
+    });
+  });
+
   // Project films: play once when a card comes into view, then rest on the last frame.
   var films = document.querySelectorAll('.film'), net = navigator.connection || {};
   if (films.length && 'IntersectionObserver' in window && !net.saveData && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
